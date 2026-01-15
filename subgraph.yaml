@@ -1,0 +1,26 @@
+specVersion: 1.3.0
+indexerHints:
+  prune: auto
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: Guestbook
+    network: sepolia
+    source:
+      address: "0xb8Ee3634253dF7BCb4ed7CD656C728327499480a"
+      abi: Guestbook
+      startBlock: 10035081
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - NewMessage
+      abis:
+        - name: Guestbook
+          file: ./abis/Guestbook.json
+      eventHandlers:
+        - event: NewMessage(indexed address,string,uint256)
+          handler: handleNewMessage
+      file: ./src/guestbook.ts
